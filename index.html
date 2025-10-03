@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Mitra - Smart Farming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Screen 1: Field Setup -->
+    <div class="screen" id="screen1">
+        <div class="container">
+            <!-- Animated Header -->
+            <div class="animated-header">
+                <h1>🌾 Kisan Mitra</h1>
+                <p class="subtitle">Precision Rice Planting System</p>
+            </div>
+
+            <!-- GPS Input Section -->
+            <div class="input-section">
+                <h2>Enter GPS coordinates of your field corners:</h2>
+                
+                <div class="coordinate-grid">
+                    <!-- Top-Left -->
+                    <div class="coordinate-card" data-position="top-left">
+                        <div class="pin-icon">📍</div>
+                        <label>Top-Left</label>
+                        <input type="text" placeholder="e.g., 12.3456, 78.9012" class="gps-input" id="topLeft">
+                    </div>
+
+                    <!-- Top-Right -->
+                    <div class="coordinate-card" data-position="top-right">
+                        <div class="pin-icon">📍</div>
+                        <label>Top-Right</label>
+                        <input type="text" placeholder="e.g., 12.3456, 78.9020" class="gps-input" id="topRight">
+                    </div>
+
+                    <!-- Bottom-Left -->
+                    <div class="coordinate-card" data-position="bottom-left">
+                        <div class="pin-icon">📍</div>
+                        <label>Bottom-Left</label>
+                        <input type="text" placeholder="e.g., 12.3448, 78.9012" class="gps-input" id="bottomLeft">
+                    </div>
+
+                    <!-- Bottom-Right -->
+                    <div class="coordinate-card" data-position="bottom-right">
+                        <div class="pin-icon">📍</div>
+                        <label>Bottom-Right</label>
+                        <input type="text" placeholder="e.g., 12.3448, 78.9020" class="gps-input" id="bottomRight">
+                    </div>
+                </div>
+
+                <!-- Process Button -->
+                <button class="process-btn" id="processField">
+                    <span class="btn-text">Process Field</span>
+                    <div class="btn-loader"></div>
+                </button>
+            </div>
+
+            <!-- Demo Coordinates Hint -->
+            <div class="demo-hint">
+                <p>💡 <strong>Demo Tip:</strong> Use these sample coordinates for testing:</p>
+                <p>Top-Left: 12.3456, 78.9012 | Top-Right: 12.3456, 78.9020</p>
+                <p>Bottom-Left: 12.3448, 78.9012 | Bottom-Right: 12.3448, 78.9020</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Field Summary -->
+    <div class="screen hidden" id="screen2">
+        <div class="container">
+            <!-- Animated Header -->
+            <div class="animated-header">
+                <h1>📊 Field Summary</h1>
+                <p class="subtitle">AI-Powered Box-Based Analysis Complete</p>
+            </div>
+
+            <div class="content-grid">
+                <!-- Left Column - Field Metrics -->
+                <div class="metrics-section">
+                    <!-- Field Dimensions Card -->
+                    <div class="metric-card pulse">
+                        <div class="metric-icon">📐</div>
+                        <div class="metric-info">
+                            <h3>Width</h3>
+                            <div class="metric-value" id="fieldWidth">-- cm</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card pulse">
+                        <div class="metric-icon">📏</div>
+                        <div class="metric-info">
+                            <h3>Length</h3>
+                            <div class="metric-value" id="fieldLength">-- cm</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card pulse">
+                        <div class="metric-icon">📦</div>
+                        <div class="metric-info">
+                            <h3>Total Boxes</h3>
+                            <div class="metric-value" id="fieldColumns">--</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card pulse">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-info">
+                            <h3>Lines per Box</h3>
+                            <div class="metric-value" id="fieldRows">--</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card highlight">
+                        <div class="metric-icon">🌱</div>
+                        <div class="metric-info">
+                            <h3>Seedlings Required</h3>
+                            <div class="metric-value" id="totalSeedlings">--</div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Box-Based Metrics -->
+                    <div class="metric-card">
+                        <div class="metric-icon">🚜</div>
+                        <div class="metric-info">
+                            <h3>Vehicle Width</h3>
+                            <div class="metric-value" id="vehicleWidth">80 cm</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">📏</div>
+                        <div class="metric-info">
+                            <h3>Line Spacing</h3>
+                            <div class="metric-value" id="lineSpacing">25 cm</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">🌿</div>
+                        <div class="metric-info">
+                            <h3>Plant Spacing</h3>
+                            <div class="metric-value" id="plantSpacing">20 cm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Status & Controls -->
+                <div class="status-section">
+                    <!-- Battery Status with Animated Bar -->
+                    <div class="status-card">
+                        <h3>🔋 Battery Status</h3>
+                        <div class="battery-container">
+                            <div class="battery-level" id="batteryLevel">
+                                <span class="battery-text">90%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Planting Progress with Animated Progress Bar -->
+                    <div class="status-card">
+                        <h3>🚜 Planting Progress</h3>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="plantingProgress">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <div class="progress-text" id="progressText">Ready to Start</div>
+                        </div>
+                        <button class="start-btn" id="startPlanting">
+                            <span>Start Planting</span>
+                            <div class="ripple-effect"></div>
+                        </button>
+                    </div>
+
+                    <!-- AI Insights with Typing Animation -->
+                    <div class="status-card">
+                        <h3>🤖 AI Insights</h3>
+                        <div class="ai-insights" id="aiInsights">
+                            <div class="typing-animation" id="aiText">
+                                Analyzing field for box-based planting pattern...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Box-Based System Info -->
+                    <div class="status-card">
+                        <h3>📦 Box-Based System</h3>
+                        <div class="system-info">
+                            <div class="system-item">
+                                <span class="system-icon">➡️</span>
+                                <span class="system-text">Field divided into boxes (80cm vehicle width)</span>
+                            </div>
+                            <div class="system-item">
+                                <span class="system-icon">➡️</span>
+                                <span class="system-text">Each box divided into lines (25cm spacing)</span>
+                            </div>
+                            <div class="system-item">
+                                <span class="system-icon">➡️</span>
+                                <span class="system-text">Plants spaced 20cm apart in each line</span>
+                            </div>
+                            <div class="system-item">
+                                <span class="system-icon">➡️</span>
+                                <span class="system-text">4 seedlings planted simultaneously</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Field Map Preview Button -->
+            <div class="action-buttons">
+                <button class="map-btn" id="showFieldMap">
+                    🗺️ Show Field Map
+                </button>
+                <button class="back-btn" id="goBack">
+                    ↩ Back to Field Setup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Socket.io for real-time communication -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
